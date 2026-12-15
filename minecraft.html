@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Modpacks | WORLDPLAYERS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d0a;
+    color: #fff;
+}
+
+header {
+    background: #101a13;
+    border-bottom: 2px solid #45c75a;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #45c75a;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #45c75a;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg,#102b17,#080d0a);
+}
+
+.hero h1 {
+    font-size: clamp(28px,5vw,45px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #45c75a;
+}
+
+.hero p {
+    color: #c4d2c7;
+    line-height: 1.8;
+}
+
+.search-area {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.search-area input,
+.search-area select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    background: #111a14;
+    color: white;
+    border: 1px solid #3b7548;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-area input:focus,
+.search-area select:focus {
+    border-color: #45c75a;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+}
+
+.categories button {
+    background: #14251a;
+    border: 1px solid #45c75a;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.categories button.active,
+.categories button:hover {
+    background: #45c75a;
+    color: #071009;
+}
+
+.content {
+    padding: 30px 6% 70px;
+}
+
+.content h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.content h2 span {
+    color: #45c75a;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #111a14;
+    border: 1px solid #304d37;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #45c75a;
+}
+
+.card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background: #1b2b1f;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #b9c9bd;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tag {
+    background: #203d27;
+    color: #8bea9b;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.downloads {
+    display: flex;
+    gap: 10px;
+}
+
+.downloads a {
+    flex: 1;
+    text-align: center;
+    padding: 11px 5px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: #071009;
+    background: #45c75a;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.downloads a.jar {
+    background: #fff;
+}
+
+.downloads a:hover {
+    opacity: .8;
+}
+
+.empty {
+    text-align: center;
+    color: #aab9ad;
+    padding: 45px 10px;
+    display: none;
+}
+
+footer {
+    background: #050805;
+    border-top: 2px solid #45c75a;
+    text-align: center;
+    padding: 25px;
+    color: #aab9ad;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">WORLD<span>PLAYERS</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#manhwa">Manhwa</a>
+        <a href="minecraft.html">Minecraft</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>MINECRAFT <span>MODPACKS</span></h1>
+    <p>Discover, explore and download Minecraft modpacks.</p>
+</section>
+
+<section class="search-area">
+
+    <input
+        type="search"
+        id="search"
+        placeholder="Search modpacks by name..."
+    >
+
+    <div class="filters">
+
+        <select id="version">
+            <option value="all">All Minecraft Versions</option>
+            <option>1.21.8</option>
+            <option>1.21.7</option>
+            <option>1.21.6</option>
+            <option>1.21.5</option>
+            <option>1.21.4</option>
+            <option>1.21.3</option>
+            <option>1.21.2</option>
+            <option>1.21.1</option>
+            <option>1.21</option>
+            <option>1.20.6</option>
+            <option>1.20.4</option>
+            <option>1.20.2</option>
+            <option>1.20.1</option>
+            <option>1.19.4</option>
+            <option>1.19.2</option>
+            <option>1.18.2</option>
+            <option>1.16.5</option>
+            <option>1.12.2</option>
+            <option>1.8.9</option>
+            <option>1.7.10</option>
+        </select>
+
+        <select id="loader">
+            <option value="all">All Loaders</option>
+            <option value="Forge">Forge</option>
+            <option value="Fabric">Fabric</option>
+            <option value="NeoForge">NeoForge</option>
+        </select>
+
+    </div>
+
+</section>
+
+<div class="categories">
+    <button class="active" data-category="all">ALL</button>
+    <button data-category="Forge">FORGE</button>
+    <button data-category="Fabric">FABRIC</button>
+    <button data-category="NeoForge">NEOFORGE</button>
+</div>
+
+<section class="content">
+    <h2>MODPACK <span>LIBRARY</span></h2>
+
+    <div class="grid" id="modpackList"></div>
+
+    <div class="empty" id="empty">
+        <h3>No Modpacks Found</h3>
+        <p>Try another name, version or loader.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 WORLDPLAYERS. All Rights Reserved.
+</footer>
+
+<script>
+
+// Add your modpacks inside this list.
+// Image paths and download links must be replaced with real files.
+
+const modpacks = [
+
+    /*
+    {
+        name: "Example Modpack",
+        description: "Write your modpack description here.",
+        version: "1.21.1",
+        loader: "Forge",
+        image: "images/example.jpg",
+        zip: "downloads/example.zip",
+        jar: "downloads/example.jar"
+    }
+    */
+
+];
+
+let selectedCategory = "all";
+
+const list = document.getElementById("modpackList");
+const search = document.getElementById("search");
+const version = document.getElementById("version");
+const loader = document.getElementById("loader");
+const empty = document.getElementById("empty");
+
+function renderModpacks() {
+
+    const query = search.value.toLowerCase().trim();
+
+    const results = modpacks.filter(pack => {
+
+        const matchesName =
+            pack.name.toLowerCase().includes(query);
+
+        const matchesVersion =
+            version.value === "all" ||
+            pack.version === version.value;
+
+        const matchesLoader =
+            loader.value === "all" ||
+            pack.loader === loader.value;
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            pack.loader === selectedCategory;
+
+        return matchesName &&
+            matchesVersion &&
+            matchesLoader &&
+            matchesCategory;
+    });
+
+    list.innerHTML = "";
+
+    results.forEach(pack => {
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = pack.image;
+        img.alt = pack.name;
+        img.loading = "lazy";
+        img.onerror = function() {
+            this.style.display = "none";
+        };
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("h3");
+        title.textContent = pack.name;
+
+        const description = document.createElement("p");
+        description.textContent = pack.description;
+
+        const info = document.createElement("div");
+        info.className = "info";
+
+        [pack.version, pack.loader].forEach(value => {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = value;
+            info.appendChild(tag);
+        });
+
+        const downloads = document.createElement("div");
+        downloads.className = "downloads";
+
+        if (pack.zip) {
+            const zip = document.createElement("a");
+            zip.href = pack.zip;
+            zip.download = "";
+            zip.textContent = "Download ZIP";
+            downloads.appendChild(zip);
+        }
+
+        if (pack.jar) {
+            const jar = document.createElement("a");
+            jar.href = pack.jar;
+            jar.download = "";
+            jar.className = "jar";
+            jar.textContent = "Download JAR";
+            downloads.appendChild(jar);
+        }
+
+        body.append(title, description, info, downloads);
+        card.append(img, body);
+        list.appendChild(card);
+    });
+
+    empty.style.display = results.length ? "none" : "block";
+}
+
+search.addEventListener("input", renderModpacks);
+version.addEventListener("change", renderModpacks);
+loader.addEventListener("change", renderModpacks);
+
+document.querySelectorAll(".categories button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".categories button")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        loader.value = selectedCategory === "all"
+            ? "all"
+            : selectedCategory;
+
+        renderModpacks();
+    });
+
+});
+
+renderModpacks();
+
+</script>
+
+</body>
+</html>
