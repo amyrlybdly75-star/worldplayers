@@ -23,7 +23,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8,11,20,.97);
+    background: #080b14;
     border-bottom: 2px solid #268cff;
     padding: 18px 5%;
     display: flex;
@@ -52,7 +52,6 @@ nav a {
     color: white;
     text-decoration: none;
     font-weight: bold;
-    transition: .3s;
 }
 
 nav a:hover {
@@ -104,16 +103,6 @@ nav a:hover {
     padding: 65px 6%;
 }
 
-.section-title {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 35px;
-}
-
-.section-title span {
-    color: #268cff;
-}
-
 .cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -145,7 +134,6 @@ nav a:hover {
     align-items: center;
     justify-content: center;
     margin-bottom: 25px;
-    overflow: hidden;
 }
 
 .book {
@@ -165,7 +153,6 @@ nav a:hover {
 .minecraft-block {
     width: 135px;
     height: 135px;
-    position: relative;
     background: linear-gradient(135deg,#87552d,#4a2d1b);
     border: 5px solid #26344c;
     box-shadow: 10px 12px 0 #070a12;
@@ -173,6 +160,7 @@ nav a:hover {
     align-items: center;
     justify-content: center;
     font-size: 55px;
+    position: relative;
 }
 
 .minecraft-block::before {
@@ -295,9 +283,9 @@ footer {
     <div class="logo">WORLD<span>PLAYERS</span></div>
 
     <nav>
-        <a href="#home">Home</a>
-        <a href="#manhwa">Manhwa</a>
-        <a href="#minecraft">Minecraft Modpacks</a>
+        <a href="index.html">Home</a>
+        <a href="manhwa.html">Manhwa</a>
+        <a href="minecraft.html">Minecraft Modpacks</a>
         <a href="#comments">Site Reviews</a>
     </nav>
 
@@ -313,24 +301,26 @@ footer {
 <section class="section">
     <div class="cards">
 
-        <div class="card manhwa" id="manhwa">
+        <div class="card manhwa">
             <div class="art">
                 <div class="book">📖</div>
             </div>
 
             <h3>MANHWA</h3>
             <p>Discover your favorite Manhwa and explore amazing stories.</p>
-            <a href="#manhwa">Explore Manhwa</a>
+
+            <a href="manhwa.html">Explore Manhwa</a>
         </div>
 
-        <div class="card minecraft" id="minecraft">
+        <div class="card minecraft">
             <div class="art">
                 <div class="minecraft-block">⛏️</div>
             </div>
 
             <h3>MINECRAFT MODPACKS</h3>
             <p>Discover and explore amazing Minecraft modpacks.</p>
-            <a href="#minecraft">Explore Modpacks</a>
+
+            <a href="minecraft.html">Explore Modpacks</a>
         </div>
 
     </div>
