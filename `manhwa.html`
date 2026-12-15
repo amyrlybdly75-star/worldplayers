@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORLDPLAYERS | Manhwa</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #080808;
+    padding: 20px;
+    border-bottom: 2px solid #d90020;
+    text-align: center;
+}
+
+header h1 {
+    color: #e60026;
+    font-size: 27px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.hero h2 {
+    color: #e60026;
+    font-size: 30px;
+}
+
+.hero p {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+.search-box {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #d90020;
+    border-radius: 10px;
+    background: #1c1c1c;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.section-title {
+    margin: 25px 20px;
+    border-left: 5px solid #e60026;
+    padding-left: 12px;
+}
+
+.manhwa-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    padding: 15px;
+}
+
+.manhwa-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.manhwa-card:hover {
+    border-color: #e60026;
+    transform: translateY(-4px);
+}
+
+.cover {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    background: #292929;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    color: #ff263f;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.chapter-count {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #d90020;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #a90018;
+}
+
+.chapters {
+    display: none;
+    padding: 15px;
+    border-top: 1px solid #444;
+}
+
+.chapter {
+    background: #292929;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.chapter h4 {
+    margin-bottom: 10px;
+}
+
+.downloads {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.downloads a {
+    background: white;
+    color: black;
+    padding: 9px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.downloads a:hover {
+    background: #e60026;
+    color: white;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 25px;
+    text-align: center;
+    background: #080808;
+    border-top: 2px solid #d90020;
+    color: #aaa;
+}
+
+.empty {
+    text-align: center;
+    color: #aaa;
+    padding: 25px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>WORLDPLAYERS</h1>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="manhwa.html">MANHWA</a>
+        <a href="minecraft.html">MINECRAFT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>MANHWA WORLD</h2>
+    <p>Discover and download your favorite Manhwa.</p>
+</section>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="search"
+        placeholder="Search Manhwa..."
+        oninput="searchManhwa()"
+    >
+</div>
+
+<h2 class="section-title">ALL MANHWA</h2>
+
+<div class="manhwa-list" id="manhwaList">
+
+    <!-- MANHWA 1 -->
+    <div class="manhwa-card" data-name="example manhwa">
+        <img class="cover" src="images/manhwa1.jpg" alt="Manhwa Cover">
+
+        <div class="card-content">
+            <h3>Example Manhwa</h3>
+            <p>A short description of this Manhwa.</p>
+            <div class="chapter-count">Chapters: 2</div>
+            <button onclick="toggleChapters(this)">View Chapters</button>
+        </div>
+
+        <div class="chapters">
+
+            <div class="chapter">
+                <h4>Chapter 1</h4>
+                <div class="downloads">
+                    <a href="files/manhwa1/chapter1.zip" download>ZIP DOWNLOAD</a>
+                    <a href="files/manhwa1/chapter1.pdf" download>PDF DOWNLOAD</a>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h4>Chapter 2</h4>
+                <div class="downloads">
+                    <a href="files/manhwa1/chapter2.zip" download>ZIP DOWNLOAD</a>
+                    <a href="files/manhwa1/chapter2.pdf" download>PDF DOWNLOAD</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="empty" id="empty">
+    No Manhwa Found!
+</div>
+
+<footer>
+    WORLDPLAYERS © 2026
+</footer>
+
+<script>
+function searchManhwa() {
+    const input = document.getElementById("search")
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".manhwa-card");
+    let found = 0;
+
+    cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const visible = name.includes(input);
+
+        card.style.display = visible ? "block" : "none";
+
+        if (visible) found++;
+    });
+
+    document.getElementById("empty").style.display =
+        found === 0 ? "block" : "none";
+}
+
+function toggleChapters(button) {
+    const chapters = button.parentElement.nextElementSibling;
+
+    if (chapters.style.display === "block") {
+        chapters.style.display = "none";
+        button.textContent = "View Chapters";
+    } else {
+        chapters.style.display = "block";
+        button.textContent = "Hide Chapters";
+    }
+}
+</script>
+
+</body>
+</html>
